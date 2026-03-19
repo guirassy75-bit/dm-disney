@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO (Mission 2 — contenu optimisé pour le référencement) -->
+  <title>Disney+ | Nouvelles productions originales, grands films, séries cultes et encore + en streaming</title>
+  <meta name="description"     content="Disney+ : nouvelles productions originales, grands films, séries cultes en streaming. Sans coût additionnel. Sans engagement. Abonnez-vous dès maintenant." />
+  <meta name="keywords"        content="Disney Plus, streaming, films, séries, Marvel, Star Wars, Pixar, National Geographic, abonnement" />
+  <meta name="author"          content="Disney+" />
+  <meta property="og:title"    content="Disney+ | Streaming illimité" />
+  <meta property="og:description" content="Toutes les histoires Disney, Pixar, Marvel, Star Wars et National Geographic en un seul endroit." />
+  <meta property="og:image"    content="img/share-default.jpg" />
+  <meta property="og:type"     content="website" />
+  <link rel="canonical"        href="index.html" />
+  <link rel="alternate"        href="index-en.html" hreflang="en" />
+  <link rel="icon" href="favicon-V1.png" type="image/png" />
+
+  <!-- Police (Doc 2 : Family Inspire, sans-serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================
+       RESET
+    ===================================================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* =====================================================
+       VARIABLES — charte graphique Disney+ (docs 2 & 3)
+       Police   : Inspire / Josefin Sans, sans-serif
+       Taille   : 18px  |  Interligne : 25px  |  Poids : 400
+       Couleur  : rgb(192,192,192)
+       Boutons  : #02D6E8 (principal) · #136878 (grisé) · #10B5C5 (survol)
+    ===================================================== */
+    :root {
+      --font    : 'Josefin Sans', 'Inspire', sans-serif;
+      --fs      : 18px;
+      --lh      : 25px;
+      --fw      : 400;
+      --c-txt   : rgb(192, 192, 192);
+      --c-white : #ffffff;
+      --c-bg    : #040b18;
+      --c-bg2   : #061522;
+      --c-main  : #02D6E8;   /* bouton mise en avant */
+      --c-grey  : #136878;   /* bouton grisé         */
+      --c-hover : #10B5C5;   /* bouton survol        */
+      --c-line  : rgba(255,255,255,0.08);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family : var(--font);
+      font-size   : var(--fs);
+      line-height : var(--lh);
+      font-weight : var(--fw);
+      color       : var(--c-txt);
+      background  : var(--c-bg);
+      overflow-x  : hidden;
+    }
+
+    a      { color: inherit; text-decoration: none; }
+    img    { display: block; max-width: 100%; }
+    ul     { list-style: none; }
+    button { cursor: pointer; font-family: inherit; }
+
+    /* Accessibilité : labels visuellement masqués */
+    .sr-only {
+      position: absolute; width: 1px; height: 1px;
+      padding: 0; margin: -1px; overflow: hidden;
+      clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+
+    /* =====================================================
+       HEADER
+    ===================================================== */
+    #header {
+      position        : fixed;
+      top: 0; left: 0; right: 0;
+      z-index         : 200;
+      display         : flex;
+      justify-content : flex-end;
+      align-items     : center;
+      padding         : 14px 28px;
+      gap             : 10px;
+      background      : linear-gradient(to bottom, rgba(4,11,24,.95) 0%, transparent 100%);
+      transition      : background .3s;
+    }
+    #header.sticky {
+      background: rgba(4,11,24,.97);
+      box-shadow: 0 2px 18px rgba(0,0,0,.5);
+    }
+
+    /* Bouton langue */
+    .btn-lang {
+      font-size: 13px; font-weight: 700; letter-spacing: .06em;
+      padding: 6px 14px; border-radius: 4px;
+      border: 1px solid rgba(255,255,255,.45);
+      color: var(--c-white); background: transparent;
+      transition: background .2s;
+    }
+    .btn-lang:hover { background: rgba(255,255,255,.1); }
+
+    /* Bouton connexion */
+    .btn-login {
+      font-size: 13px; font-weight: 700; letter-spacing: .05em;
+      padding: 8px 20px; border-radius: 4px;
+      border: 1px solid rgba(255,255,255,.45);
+      color: var(--c-white); background: rgba(0,0,0,.4);
+      transition: background .2s;
+    }
+    .btn-login:hover { background: rgba(255,255,255,.12); }
+
+    /* =====================================================
+       HERO
+    ===================================================== */
+    #hero {
+      position       : relative;
+      background     : var(--c-bg);
+      overflow       : hidden;
+      padding-bottom : 56px;
+    }
+
+    /* Mosaïque de posters */
+    .hero-poster {
+      width            : 100%;
+      max-height       : 480px;
+      object-fit       : cover;
+      object-position  : center 18%;
+      display          : block;
+      -webkit-mask-image: linear-gradient(to bottom, black 28%, transparent 100%);
+      mask-image        : linear-gradient(to bottom, black 28%, transparent 100%);
+    }
+
+    /* Contenu centré par-dessus */
+    .hero-body {
+      position   : relative;
+      z-index    : 2;
+      text-align : center;
+      padding    : 0 20px;
+      margin-top : -32px;
+    }
+
+    .hero-logo { width: 200px; margin: 0 auto 24px; }
+
+    .hero-body h1 {
+      font-size   : clamp(18px, 2.5vw, 31px);
+      font-weight : 900;
+      color       : var(--c-white);
+      line-height : 1.3;
+      max-width   : 650px;
+      margin      : 0 auto 10px;
+    }
+
+    .hero-accroche {
+      font-size     : 15px;
+      font-weight   : 700;
+      color         : var(--c-white);
+      margin-bottom : 20px;
+    }
+
+    /* Formulaire e-mail */
+    .hero-form {
+      display         : flex;
+      justify-content : center;
+      max-width       : 460px;
+      margin          : 0 auto 14px;
+    }
+    .hero-form input {
+      flex          : 1;
+      padding       : 13px 16px;
+      font-size     : 14px;
+      font-family   : inherit;
+      background    : rgba(255,255,255,.1);
+      border        : 1px solid rgba(255,255,255,.35);
+      border-right  : none;
+      border-radius : 4px 0 0 4px;
+      color         : var(--c-white);
+      outline       : none;
+      transition    : border-color .2s;
+    }
+    .hero-form input::placeholder { color: rgba(255,255,255,.45); }
+    .hero-form input:focus        { border-color: var(--c-main); }
+
+    /* Bouton S'INSCRIRE — couleur principale #02D6E8 */
+    .btn-inscr {
+      background    : var(--c-main);
+      color         : #000;
+      border        : none;
+      padding       : 13px 22px;
+      font-size     : 14px;
+      font-weight   : 700;
+      letter-spacing: .04em;
+      border-radius : 0 4px 4px 0;
+      white-space   : nowrap;
+      transition    : background .2s;
+    }
+    .btn-inscr:hover { background: var(--c-hover); }
+
+    .hero-promo {
+      font-size   : 13px;
+      line-height : 18px;
+      color       : var(--c-txt);
+      max-width   : 500px;
+      margin      : 0 auto 8px;
+    }
+    .hero-promo a { color: var(--c-main); text-decoration: underline; }
+
+    .hero-note {
+      font-size   : 11.5px;
+      line-height : 16px;
+      color       : rgba(192,192,192,.5);
+      max-width   : 480px;
+      margin      : 0 auto;
+    }
+    .hero-note a { color: var(--c-main); text-decoration: underline; }
+
+    /* Flèche rebondissante */
+    .hero-arrow { width: 22px; margin: 22px auto 0; opacity: .45; animation: bob 2s ease-in-out infinite; }
+    @keyframes bob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(7px)} }
+
+    /* =====================================================
+       SEULEMENT SUR DISNEY+
+    ===================================================== */
+    #exclusifs {
+      display     : flex;
+      align-items : stretch;
+      background  : var(--c-bg);
+      min-height  : 320px;
+    }
+
+    .excl-texte {
+      flex            : 0 0 270px;
+      padding         : 50px 30px;
+      display         : flex;
+      flex-direction  : column;
+      justify-content : center;
+    }
+    .excl-texte h2 {
+      font-size     : 21px;
+      font-weight   : 900;
+      color         : var(--c-white);
+      margin-bottom : 14px;
+    }
+    .excl-texte p  { font-size: 14px; line-height: 21px; margin-bottom: 10px; }
+    .excl-texte .copyright { font-size: 11px; color: rgba(192,192,192,.35); }
+
+    .excl-image { flex: 1; position: relative; overflow: hidden; }
+    .excl-image img {
+      width            : 100%;
+      height           : 100%;
+      object-fit       : cover;
+      object-position  : center top;
+    }
+    /* Dégradé de fondu gauche */
+    .excl-image::before {
+      content    : '';
+      position   : absolute;
+      left:0; top:0; bottom:0;
+      width      : 90px;
+      background : linear-gradient(to right, var(--c-bg), transparent);
+      z-index    : 1;
+    }
+
+    /* =====================================================
+       GALERIE VIGNETTES
+    ===================================================== */
+    #vignettes {
+      background  : var(--c-bg);
+      padding     : 16px 20px 40px;
+      overflow-x  : auto;
+    }
+    #vignettes::-webkit-scrollbar        { height: 3px; }
+    #vignettes::-webkit-scrollbar-thumb  { background: var(--c-grey); border-radius: 2px; }
+
+    .vignettes-piste {
+      display : flex;
+      gap     : 8px;
+      width   : max-content;
+    }
+
+    .vignette {
+      width         : 130px;
+      height        : 84px;
+      border-radius : 4px;
+      overflow      : hidden;
+      flex-shrink   : 0;
+      background    : #0d1e35;
+    }
+    .vignette img {
+      width      : 100%;
+      height     : 100%;
+      object-fit : cover;
+      transition : transform .3s;
+    }
+    .vignette:hover img { transform: scale(1.07); }
+
+    /* =====================================================
+       ABONNEMENTS
+    ===================================================== */
+    #abonnements {
+      background  : var(--c-bg);
+      padding     : 60px 20px;
+      text-align  : center;
+    }
+    #abonnements h2 {
+      font-size     : clamp(20px, 2.6vw, 30px);
+      font-weight   : 900;
+      color         : var(--c-white);
+      margin-bottom : 36px;
+    }
+
+    .tableau-wrap { max-width: 820px; margin: 0 auto; overflow-x: auto; }
+
+    /* Tableau comparatif */
+    table.offres {
+      width            : 100%;
+      border-collapse  : collapse;
+      font-size        : 14px;
+      color            : var(--c-txt);
+    }
+
+    table.offres thead th {
+      padding        : 0 14px 18px;
+      text-align     : center;
+      vertical-align : bottom;
+      border-bottom  : 1px solid rgba(255,255,255,.1);
+    }
+    table.offres thead th:first-child { text-align: left; min-width: 195px; }
+
+    /* Nom du plan */
+    .nom-plan {
+      display       : block;
+      font-size     : 12px;
+      font-weight   : 700;
+      letter-spacing: .07em;
+      color         : var(--c-txt);
+      padding       : 10px 14px 5px;
+      border-radius : 6px 6px 0 0;
+    }
+    .nom-plan.premium { color: var(--c-main); background: rgba(2,214,232,.07); }
+
+    .prix-plan {
+      display     : block;
+      font-size   : 16px;
+      font-weight : 700;
+      color       : var(--c-white);
+    }
+    .prix-plan.attenué { color: rgba(255,255,255,.5); font-size: 14px; }
+
+    .prix-annuel { display: block; font-size: 12px; font-weight: 600; color: var(--c-main); }
+
+    table.offres tbody tr { border-bottom: 1px solid rgba(255,255,255,.05); }
+    table.offres tbody tr:last-child { border-bottom: none; }
+    table.offres tbody td {
+      padding        : 13px 14px;
+      text-align     : center;
+      vertical-align : middle;
+    }
+    table.offres tbody td:first-child {
+      text-align  : left;
+      color       : var(--c-white);
+      font-weight : 600;
+      font-size   : 13px;
+    }
+    .col-prem { background: rgba(2,214,232,.03); }
+
+    /* Icônes de validation */
+    .ico-oui {
+      display        : inline-block;
+      width          : 18px;
+      height         : 18px;
+      vertical-align : middle;
+      /* logo-valide-blanc.svg colorisé en cyan */
+      filter: invert(72%) sepia(94%) saturate(400%) hue-rotate(155deg) brightness(110%);
+    }
+    .ico-non  { color: rgba(255,255,255,.2); }
+    .ico-cyan { font-weight: 700; color: var(--c-main); }
+
+    /* Notes de bas de tableau */
+    .notes-tableau {
+      max-width   : 820px;
+      margin      : 18px auto 0;
+      font-size   : 11.5px;
+      color       : rgba(192,192,192,.45);
+      line-height : 17px;
+      text-align  : left;
+    }
+    .notes-tableau a { color: var(--c-main); text-decoration: underline; }
+
+    /* =====================================================
+       REGARDEZ SELON VOS ENVIES
+    ===================================================== */
+    #envies {
+      background  : var(--c-bg);
+      padding     : 60px 20px;
+      text-align  : center;
+    }
+    #envies h2 {
+      font-size     : clamp(20px, 2.6vw, 30px);
+      font-weight   : 900;
+      color         : var(--c-white);
+      margin-bottom : 10px;
+    }
+    #envies > p { font-size: 15px; margin-bottom: 36px; }
+
+    /* Mockup multi-appareils */
+    .mockup-appareils {
+      max-width     : 700px;
+      margin        : 0 auto 52px;
+      border-radius : 10px;
+      overflow      : hidden;
+      box-shadow    : 0 10px 50px rgba(0,0,0,.65);
+    }
+    .mockup-appareils img { width: 100%; }
+
+    /* 3 avantages */
+    .avantages {
+      display         : flex;
+      justify-content : center;
+      gap             : 48px;
+      flex-wrap       : wrap;
+      max-width       : 820px;
+      margin          : 0 auto;
+    }
+
+    .avantage { text-align: center; max-width: 210px; }
+
+    .avantage-icone {
+      width           : 58px;
+      height          : 58px;
+      border-radius   : 50%;
+      border          : 1.5px solid var(--c-grey);
+      background      : rgba(2,214,232,.06);
+      display         : flex;
+      align-items     : center;
+      justify-content : center;
+      margin          : 0 auto 16px;
+      transition      : border-color .3s;
+    }
+    .avantage:hover .avantage-icone { border-color: var(--c-main); }
+
+    .avantage-icone img {
+      width  : 26px;
+      height : 26px;
+      filter : brightness(0) saturate(100%) invert(72%) sepia(94%)
+               saturate(400%) hue-rotate(155deg) brightness(110%);
+    }
+
+    .avantage h3 { font-size: 15px; font-weight: 700; color: var(--c-white); margin-bottom: 8px; }
+    .avantage p  { font-size: 13px; line-height: 20px; }
+
+    /* =====================================================
+       FAQ ACCORDÉON (JavaScript)
+    ===================================================== */
+    #faq { background: var(--c-bg); padding: 60px 20px; }
+    .faq-inner { max-width: 820px; margin: 0 auto; }
+
+    #faq h2 {
+      font-size     : clamp(20px, 2.6vw, 30px);
+      font-weight   : 900;
+      color         : var(--c-white);
+      margin-bottom : 28px;
+      text-align    : center;
+    }
+
+    .faq-item { border-top: 1px solid rgba(255,255,255,.1); }
+    .faq-item:last-child { border-bottom: 1px solid rgba(255,255,255,.1); }
+
+    .faq-question {
+      display         : flex;
+      justify-content : space-between;
+      align-items     : center;
+      gap             : 16px;
+      padding         : 18px 4px;
+      cursor          : pointer;
+      user-select     : none;
+      color           : var(--c-white);
+      font-size       : 15px;
+      font-weight     : 600;
+      background      : none;
+      border          : none;
+      width           : 100%;
+      text-align      : left;
+      transition      : color .2s;
+    }
+    .faq-question:hover { color: var(--c-main); }
+
+    /* Icône + qui tourne en × */
+    .faq-signe {
+      font-size  : 24px;
+      font-weight: 300;
+      line-height: 1;
+      color      : var(--c-white);
+      flex-shrink: 0;
+      transition : transform .3s, color .2s;
+    }
+    .faq-item.ouvert .faq-signe { transform: rotate(45deg); color: var(--c-main); }
+
+    /* Réponse accordéon */
+    .faq-reponse { max-height: 0; overflow: hidden; transition: max-height .4s ease; }
+    .faq-item.ouvert .faq-reponse { max-height: 500px; }
+
+    .faq-reponse-interieur {
+      padding     : 0 4px 20px;
+      font-size   : 14px;
+      line-height : 22px;
+      color       : var(--c-txt);
+    }
+    .faq-reponse-interieur ul,
+    .faq-reponse-interieur ol { margin: 8px 0 8px 18px; }
+    .faq-reponse-interieur li { margin-bottom: 5px; }
+    .faq-reponse-interieur a  { color: var(--c-main); text-decoration: underline; }
+
+    /* =====================================================
+       APPAREILS COMPATIBLES
+    ===================================================== */
+    #appareils {
+      background  : var(--c-bg);
+      padding     : 60px 20px;
+      text-align  : center;
+      border-top  : 1px solid var(--c-line);
+    }
+    #appareils h2 {
+      font-size     : clamp(20px, 2.6vw, 30px);
+      font-weight   : 900;
+      color         : var(--c-white);
+      margin-bottom : 40px;
+    }
+
+    .grille-appareils {
+      display         : flex;
+      justify-content : center;
+      gap             : 40px;
+      flex-wrap       : wrap;
+      max-width       : 900px;
+      margin          : 0 auto;
+    }
+
+    .col-appareil { text-align: center; min-width: 130px; }
+
+    .icone-appareil {
+      width           : 72px;
+      height          : 52px;
+      display         : flex;
+      align-items     : center;
+      justify-content : center;
+      margin          : 0 auto 14px;
+    }
+    .icone-appareil img {
+      max-width  : 100%;
+      max-height : 100%;
+      object-fit : contain;
+      /* Icônes blanches sur fond transparent */
+      filter     : brightness(0) invert(1) opacity(.6);
+    }
+
+    .col-appareil h3 { font-size: 14px; font-weight: 700; color: var(--c-white); margin-bottom: 10px; }
+    .col-appareil ul { font-size: 13px; line-height: 22px; }
+
+    /* =====================================================
+       FOOTER
+    ===================================================== */
+    #footer {
+      background  : var(--c-bg);
+      padding     : 40px 28px 24px;
+      border-top  : 1px solid var(--c-line);
+    }
+
+    .footer-logo { text-align: center; margin-bottom: 22px; }
+    .footer-logo img { height: 28px; margin: 0 auto; }
+
+    .footer-liens {
+      display         : flex;
+      flex-wrap       : wrap;
+      justify-content : center;
+      gap             : 6px 18px;
+      margin-bottom   : 20px;
+    }
+    .footer-liens a {
+      font-size  : 12px;
+      color      : rgba(192,192,192,.6);
+      transition : color .2s;
+    }
+    .footer-liens a:hover { color: var(--c-white); }
+
+    .footer-langue { text-align: center; margin-bottom: 18px; }
+
+    /* Bouton langue footer */
+    .btn-langue-footer {
+      display      : inline-flex;
+      align-items  : center;
+      gap          : 7px;
+      background   : transparent;
+      border       : 1px solid rgba(192,192,192,.3);
+      color        : var(--c-txt);
+      padding      : 7px 16px;
+      border-radius: 4px;
+      font-size    : 13px;
+      transition   : border-color .2s, color .2s;
+    }
+    .btn-langue-footer:hover { border-color: var(--c-white); color: var(--c-white); }
+    .btn-langue-footer img { height: 14px; }
+
+    .footer-copyright {
+      text-align  : center;
+      font-size   : 11.5px;
+      color       : rgba(192,192,192,.35);
+      line-height : 18px;
+      max-width   : 600px;
+      margin      : 0 auto;
+    }
+
+    /* =====================================================
+       BANDEAU COOKIES
+    ===================================================== */
+    #cookies {
+      position    : fixed;
+      bottom: 0; left: 0; right: 0;
+      z-index     : 9999;
+      background  : #0b1c2c;
+      border-top  : 1px solid rgba(2,214,232,.25);
+      padding     : 18px 28px;
+      display     : flex;
+      align-items : flex-start;
+      gap         : 16px;
+      flex-wrap   : wrap;
+      box-shadow  : 0 -4px 30px rgba(0,0,0,.55);
+      animation   : glisserHaut .4s ease;
+    }
+    @keyframes glisserHaut {
+      from { transform: translateY(100%); opacity: 0; }
+      to   { transform: translateY(0);    opacity: 1; }
+    }
+    #cookies.masqué { display: none; }
+
+    .cookies-icone { flex-shrink: 0; }
+    .cookies-icone img { width: 36px; height: 36px; }
+
+    .cookies-texte { flex: 1; min-width: 220px; }
+    .cookies-titre { font-size: 14px; font-weight: 700; color: var(--c-white); margin-bottom: 5px; }
+    .cookies-desc  { font-size: 12px; line-height: 17px; color: var(--c-txt); }
+    .cookies-desc a { color: var(--c-main); text-decoration: underline; }
+
+    .cookies-boutons { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+    /* Bouton grisé #136878 */
+    .btn-cookies {
+      padding      : 8px 16px;
+      border-radius: 4px;
+      font-size    : 12px;
+      font-weight  : 600;
+      border       : 1px solid var(--c-grey);
+      background   : var(--c-grey);
+      color        : var(--c-white);
+      transition   : background .2s;
+    }
+    .btn-cookies:hover { background: var(--c-hover); border-color: var(--c-hover); }
+
+    /* Bouton accepter — couleur principale #02D6E8 */
+    .btn-cookies-ok {
+      background   : var(--c-main);
+      color        : #000;
+      border-color : var(--c-main);
+      font-weight  : 700;
+    }
+    .btn-cookies-ok:hover { background: var(--c-hover); border-color: var(--c-hover); color: #000; }
+
+    .btn-cookies-fermer {
+      background: none; border: none;
+      padding: 2px; opacity: .55;
+      flex-shrink: 0; align-self: flex-start;
+      transition: opacity .2s;
+    }
+    .btn-cookies-fermer:hover { opacity: 1; }
+    .btn-cookies-fermer img { width: 14px; height: 14px; filter: invert(1); }
+
+    /* =====================================================
+       ANIMATION SCROLL REVEAL (JavaScript)
+    ===================================================== */
+    .rev { opacity: 0; transform: translateY(26px); transition: opacity .65s ease, transform .65s ease; }
+    .rev.visible { opacity: 1; transform: none; }
+
+    /* =====================================================
+       RESPONSIVE — tablette (max 900px)
+    ===================================================== */
+    @media (max-width: 900px) {
+      .excl-texte   { flex: 0 0 220px; padding: 36px 22px; }
+      .hero-poster  { max-height: 360px; }
+      .avantages    { gap: 32px; }
+    }
+
+    /* =====================================================
+       RESPONSIVE — mobile (max 640px)
+    ===================================================== */
+    @media (max-width: 640px) {
+      #header { padding: 12px 16px; }
+
+      .hero-poster { max-height: 210px; }
+
+      .hero-form {
+        flex-direction : column;
+        max-width      : 320px;
+      }
+      .hero-form input {
+        border-right  : 1px solid rgba(255,255,255,.35);
+        border-radius : 4px 4px 0 0;
+      }
+      .btn-inscr { border-radius: 0 0 4px 4px; width: 100%; text-align: center; }
+
+      #exclusifs    { flex-direction: column; }
+      .excl-texte   { flex: none; padding: 28px 20px; }
+      .excl-image   { min-height: 200px; }
+
+      .avantages    { gap: 28px; }
+      .grille-appareils { gap: 24px; }
+      #cookies      { padding: 14px 18px; }
+
+      table.offres  { font-size: 12px; }
+      table.offres thead th,
+      table.offres tbody td { padding: 10px 8px; }
+    }
+
+    /* =====================================================
+       RESPONSIVE — très petit (max 400px)
+    ===================================================== */
+    @media (max-width: 400px) {
+      .hero-body h1      { font-size: 17px; }
+      .cookies-boutons   { flex-direction: column; width: 100%; }
+      .btn-cookies       { width: 100%; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =====================================================
+       HEADER
+  ===================================================== -->
+  <header id="header" role="banner">
+    <a href="index-en.html" hreflang="en" aria-label="Switch to English version">
+      <button class="btn-lang">EN</button>
+    </a>
+    <button class="btn-login" onclick="alert('Redirection vers la page de connexion Disney+')">
+      S'IDENTIFIER
+    </button>
+  </header>
+
+  <main>
+
+    <!-- =====================================================
+         HERO
+    ===================================================== -->
+    <section id="hero" aria-labelledby="titre-hero">
+
+      <!-- Mosaïque réelle de posters Disney+ -->
+      <img
+        class="hero-poster"
+        src="img/share-default.jpg"
+        alt="Catalogue Disney+ : Family Guy, Modern Family, Grey's Anatomy, Shogun, Vaiana, Bluey et bien plus"
+      />
+
+      <div class="hero-body">
+
+        <img
+          class="hero-logo"
+          src="img/grand-logo-disney-plus.png"
+          alt="Disney+"
+        />
+
+        <h1 id="titre-hero">
+          Nouvelles productions originales, grands films,<br>
+          séries cultes et encore + en streaming
+        </h1>
+
+        <p class="hero-accroche">Sans coût additionnel. Sans engagement.*</p>
+
+        <!-- Formulaire d'inscription -->
+        <form class="hero-form" onsubmit="inscrire(event)" novalidate>
+          <label for="hero-email" class="sr-only">Adresse e-mail</label>
+          <input
+            type="email"
+            id="hero-email"
+            name="email"
+            placeholder="Adresse e-mail"
+            autocomplete="email"
+            required
+            aria-required="true"
+          />
+          <button type="submit" class="btn-inscr">S'INSCRIRE</button>
+        </form>
+
+        <p class="hero-promo">
+          Profitez de 12 mois au prix de 10 avec un abonnement Premium ou Standard annuel.
+          Économisez par rapport à un abonnement mensuel.
+          <a href="#">En savoir plus sur l'offre annuelle</a>
+        </p>
+
+        <p class="hero-note">
+          * La réduction prend effet à la fin de la période d'abonnement en cours.
+          Abonnement requis, <a href="#">devenez client ici</a>.
+          Les frais et les conditions changent <a href="#">à tout moment</a>.
+        </p>
+
+        <!-- Flèche défilement -->
+        <svg class="hero-arrow" viewBox="0 0 24 24" fill="none"
+             stroke="white" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <polyline points="6 9 12 15 18 9"/>
+        </svg>
+
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SEULEMENT SUR DISNEY+
+    ===================================================== -->
+    <section id="exclusifs" class="rev" aria-label="Contenus exclusifs Disney+">
+
+      <div class="excl-texte">
+        <h2>Seulement sur Disney+</h2>
+        <p>
+          Des séries et productions originales exclusives que vous ne
+          trouverez sur aucun autre service de streaming.
+        </p>
+        <p class="copyright">© 2023 FX's Rights Management LLC</p>
+      </div>
+
+      <div class="excl-image">
+        <!-- original_3.jpeg = bannière panoramique Shōgun -->
+        <img src="img/original_3.jpeg" alt="FX Shōgun — série exclusive Disney+" />
+      </div>
+
+    </section>
+
+    <!-- Galerie de vignettes scrollable -->
+    <div id="vignettes" class="rev" aria-label="Sélection de séries et films Disney+">
+      <div class="vignettes-piste" role="list">
+        <div class="vignette" role="listitem">
+          <img src="img/original.jpeg"   alt="The Acolyte"                   style="object-position:18% top" />
+        </div>
+        <div class="vignette" role="listitem">
+          <img src="img/original_1.jpeg" alt="The Bear"                      style="object-position:center top" />
+        </div>
+        <div class="vignette" role="listitem">
+          <img src="img/original.jpeg"   alt="Pauline"                       style="object-position:65% top" />
+        </div>
+        <div class="vignette" role="listitem">
+          <img src="img/original_1.jpeg" alt="Taylor Swift — The Eras Tour"   style="object-position:82% top" />
+        </div>
+        <div class="vignette" role="listitem">
+          <img src="img/original.jpeg"   alt="Percy Jackson"                 style="object-position:42% center" />
+        </div>
+        <div class="vignette" role="listitem">
+          <img src="img/original_1.jpeg" alt="Loki"                          style="object-position:28% top" />
+        </div>
+        <div class="vignette" role="listitem">
+          <img src="img/original.jpeg"   alt="Only Murders in the Building"   style="object-position:75% top" />
+        </div>
+        <div class="vignette" role="listitem">
+          <img src="img/original_4.jpeg" alt="The Mandalorian"               style="object-position:50% 22%" />
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================
+         ABONNEMENTS
+    ===================================================== -->
+    <section id="abonnements" class="rev" aria-label="Formules d'abonnement Disney+">
+      <h2>Sélectionnez votre abonnement</h2>
+
+      <div class="tableau-wrap">
+        <table class="offres">
+          <caption class="sr-only">Comparaison des abonnements Disney+</caption>
+          <thead>
+            <tr>
+              <th scope="col"></th>
+              <th scope="col">
+                <span class="nom-plan">STANDARD<br>AVEC PUB</span>
+                <span class="prix-plan attenué">5,99 €/mois</span>
+              </th>
+              <th scope="col">
+                <span class="nom-plan">STANDARD</span>
+                <span class="prix-plan">8,99 €/mois</span>
+              </th>
+              <th scope="col" class="col-prem">
+                <span class="nom-plan premium">PREMIUM</span>
+                <span class="prix-plan">11,99 €/mois</span>
+                <span class="prix-annuel">139,90 €/an</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Profitez de 12 mois au prix de 10*</td>
+              <td>—</td>
+              <td><span class="ico-cyan">87,90 €/an</span></td>
+              <td class="col-prem"><span class="ico-cyan">119,90 €/an</span></td>
+            </tr>
+            <tr>
+              <td>Qualité vidéo jusqu'à</td>
+              <td>1080p Full HD</td>
+              <td>1080p Full HD</td>
+              <td class="col-prem"><strong style="color:var(--c-white)">4K Ultra HD et HDR</strong></td>
+            </tr>
+            <tr>
+              <td>Lectures simultanées</td>
+              <td>2</td>
+              <td>2</td>
+              <td class="col-prem"><strong style="color:var(--c-white)">4</strong></td>
+            </tr>
+            <tr>
+              <td>Téléchargements</td>
+              <td><span class="ico-non">—</span></td>
+              <td><img src="img/logo-valide-blanc.svg" alt="Inclus" class="ico-oui" /></td>
+              <td class="col-prem"><img src="img/logo-valide-blanc.svg" alt="Inclus" class="ico-oui" /></td>
+            </tr>
+            <tr>
+              <td>Prise en charge de Dolby Atmos</td>
+              <td><span class="ico-non">—</span></td>
+              <td><span class="ico-non">—</span></td>
+              <td class="col-prem"><img src="img/logo-valide-blanc.svg" alt="Inclus" class="ico-oui" /></td>
+            </tr>
+            <tr>
+              <td>Streaming sans publicité**</td>
+              <td><span class="ico-non">—</span></td>
+              <td><img src="img/logo-valide-blanc.svg" alt="Inclus" class="ico-oui" /></td>
+              <td class="col-prem"><img src="img/logo-valide-blanc.svg" alt="Inclus" class="ico-oui" /></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="notes-tableau">
+        <p>* Consulter les <a href="#">conditions</a> par abonnement annuel.</p>
+        <p>** Des publicités peuvent précéder les films de cinéma, la présentation de produits et services Disney, des messages de parrainage et autres contenus promotionnels limités. La qualité audio et vidéo dépend du débit Internet et des capacités de votre appareil. <a href="#">En savoir plus</a>.</p>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         REGARDEZ SELON VOS ENVIES
+    ===================================================== -->
+    <section id="envies" class="rev" aria-label="Disponibilité multi-appareils">
+      <h2>Regardez selon vos envies</h2>
+      <p>Profitez des plus belles histoires au monde, partout et à tout moment.</p>
+
+      <div class="mockup-appareils">
+        <!-- original_2.jpeg = TV (Loki) + laptop (Elemental) + tablette (Percy Jackson) + mobile -->
+        <img
+          src="img/original_2.jpeg"
+          alt="Disney+ disponible sur TV, ordinateur, tablette et mobile"
+        />
+      </div>
+
+      <div class="avantages">
+
+        <div class="avantage">
+          <div class="avantage-icone">
+            <img src="img/logo-bobine-film.png" alt="" aria-hidden="true" />
+          </div>
+          <h3>Un divertissement sans fin</h3>
+          <p>Découvrez des milliers d'heures de séries, films et productions originales.</p>
+        </div>
+
+        <div class="avantage">
+          <div class="avantage-icone">
+            <img src="img/logo-ecran-ordinateur.png" alt="" aria-hidden="true" />
+          </div>
+          <h3>Disponible sur vos appareils préférés</h3>
+          <p>Utilisez jusqu'à 4 appareils compatibles en simultané.</p>
+        </div>
+
+        <div class="avantage">
+          <div class="avantage-icone">
+            <img src="img/logo-loupe.svg" alt="" aria-hidden="true" />
+          </div>
+          <h3>Un contrôle parental intuitif</h3>
+          <p>Protégez votre famille avec un contrôle parental simple d'utilisation.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================================
+         FAQ ACCORDÉON
+    ===================================================== -->
+    <section id="faq" class="rev" aria-label="Questions fréquentes">
+      <div class="faq-inner">
+
+        <h2>Questions fréquentes</h2>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="basculerFaq(this)" aria-expanded="false">
+            Qu'est-ce que Disney+ ?
+            <span class="faq-signe" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-reponse" role="region">
+            <div class="faq-reponse-interieur">
+              Disney+ est le service de streaming à la demande de The Walt Disney Company.
+              Il rassemble les contenus Disney, Pixar, Marvel, Star Wars et National Geographic
+              au sein d'une seule et même plateforme.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="basculerFaq(this)" aria-expanded="false">
+            Que puis-je regarder sur Disney+ ?
+            <span class="faq-signe" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-reponse" role="region">
+            <div class="faq-reponse-interieur">
+              Disney+ vous donne accès à un vaste catalogue :
+              <ul>
+                <li>Des centaines de films Disney, Pixar, Marvel et Star Wars</li>
+                <li>Des séries cultes et des productions originales exclusives</li>
+                <li>Des documentaires National Geographic</li>
+                <li>Des contenus pour toute la famille, des dessins animés aux films d'action</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="basculerFaq(this)" aria-expanded="false">
+            Quel est le prix de l'abonnement Disney+ ?
+            <span class="faq-signe" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-reponse" role="region">
+            <div class="faq-reponse-interieur">
+              <p>Trois formules sont disponibles :</p>
+              <ul>
+                <li><strong>Standard avec pub :</strong> 5,99 €/mois — Full HD, 2 écrans</li>
+                <li><strong>Standard :</strong> 8,99 €/mois (87,90 €/an) — Full HD, sans pub, téléchargements</li>
+                <li><strong>Premium :</strong> 11,99 €/mois (119,90 €/an) — 4K Ultra HD, 4 écrans, Dolby Atmos</li>
+              </ul>
+              <p>L'abonnement annuel vous permet d'économiser 2 mois par rapport au tarif mensuel.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="basculerFaq(this)" aria-expanded="false">
+            Quels appareils et plateformes puis-je utiliser avec Disney+ ?
+            <span class="faq-signe" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-reponse" role="region">
+            <div class="faq-reponse-interieur">
+              Disney+ est disponible sur les téléviseurs connectés, ordinateurs (Mac, Windows, Chrome OS),
+              tablettes et smartphones (Android, iOS) et consoles (PS4, PS5, Xbox).
+              Consultez la <a href="#">liste complète des appareils compatibles</a>.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="basculerFaq(this)" aria-expanded="false">
+            L'abonnement Disney+ comprend-il une durée d'engagement ?
+            <span class="faq-signe" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-reponse" role="region">
+            <div class="faq-reponse-interieur">
+              Non. L'abonnement mensuel ne comprend aucune durée d'engagement.
+              Vous pouvez résilier à tout moment depuis votre compte DisneyPlus.com.
+              En cas d'abonnement annuel, vous bénéficiez du service jusqu'à la fin de la période en cours.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================================
+         APPAREILS COMPATIBLES
+    ===================================================== -->
+    <section id="appareils" class="rev" aria-label="Appareils compatibles Disney+">
+      <h2>Accessible sur vos appareils préférés</h2>
+
+      <div class="grille-appareils">
+
+        <div class="col-appareil">
+          <div class="icone-appareil">
+            <!-- logo-television.png — blanc sur fond transparent -->
+            <img src="img/logo-television.png" alt="" aria-hidden="true" />
+          </div>
+          <h3>Télévisions</h3>
+          <ul>
+            <li>Amazon Fire TV</li>
+            <li>Appareils Android TV</li>
+            <li>Apple TV</li>
+            <li>Chromecast</li>
+            <li>LG</li>
+            <li>Roku</li>
+            <li>Samsung</li>
+          </ul>
+        </div>
+
+        <div class="col-appareil">
+          <div class="icone-appareil">
+            <img src="img/logo-ecran-ordinateur.png" alt="" aria-hidden="true" />
+          </div>
+          <h3>Ordinateurs</h3>
+          <ul>
+            <li>Chrome OS</li>
+            <li>MacOS</li>
+            <li>PC Windows</li>
+          </ul>
+        </div>
+
+        <div class="col-appareil">
+          <div class="icone-appareil">
+            <img src="img/logo-tablet.png" alt="" aria-hidden="true" />
+          </div>
+          <h3>Mobiles et tablettes</h3>
+          <ul>
+            <li>Tablettes Amazon Fire</li>
+            <li>Android (mobile &amp; tablette)</li>
+            <li>iPhone &amp; iPad</li>
+          </ul>
+        </div>
+
+        <div class="col-appareil">
+          <div class="icone-apareil">
+            <div class="icone-appareil">
+              <img src="img/logo-manette.png" alt="" aria-hidden="true" />
+            </div>
+          </div>
+          <h3>Consoles de jeux</h3>
+          <ul>
+            <li>PS4</li>
+            <li>PS5</li>
+            <li>Xbox One</li>
+            <li>Xbox Series X</li>
+            <li>Xbox Series S</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================
+       FOOTER
+  ===================================================== -->
+  <footer id="footer" role="contentinfo">
+
+    <div class="footer-logo">
+      <img src="img/grand-logo-disney-plus.png" alt="Disney+" />
+    </div>
+
+    <nav class="footer-liens" aria-label="Liens légaux et utilitaires">
+      <a href="#">Accueil</a>
+      <a href="#">Conditions générales d'abonnement</a>
+      <a href="#">Politique de confidentialité</a>
+      <a href="#">Politique des cookies</a>
+      <a href="#">Mentions légales</a>
+      <a href="#">Gérer le consentement</a>
+      <a href="#">Aide</a>
+      <a href="#">Offres Disney+</a>
+    </nav>
+
+    <div class="footer-langue">
+      <a href="index-en.html" hreflang="en">
+        <button class="btn-langue-footer">
+          <img src="img/logo-planete.svg" alt="" aria-hidden="true" />
+          English
+        </button>
+      </a>
+    </div>
+
+    <p class="footer-copyright">
+      Le contenu et les plateformes disponibles peuvent varier selon la zone géographique.<br>
+      © 2024 Disney. Tous droits réservés.
+    </p>
+
+  </footer>
+
+  <!-- =====================================================
+       BANDEAU COOKIES
+  ===================================================== -->
+  <div id="cookies" role="dialog" aria-label="Gestion des cookies" aria-live="polite">
+
+    <div class="cookies-icone">
+      <img src="img/ot_persistent_cookie_icon.png" alt="Icône cookies" />
+    </div>
+
+    <div class="cookies-texte">
+      <p class="cookies-titre">Nous utilisons des cookies</p>
+      <p class="cookies-desc">
+        Nous utilisons des cookies et technologies similaires pour améliorer votre expérience,
+        personnaliser les contenus et mesurer les performances.
+        <a href="#">Politique des cookies</a> · <a href="#">Politique de confidentialité</a>
+      </p>
+    </div>
+
+    <div class="cookies-boutons">
+      <button class="btn-cookies"    onclick="fermerCookies()">Paramètres</button>
+      <button class="btn-cookies"    onclick="fermerCookies()">Tout refuser</button>
+      <button class="btn-cookies btn-cookies-ok" onclick="fermerCookies()">Tout accepter</button>
+    </div>
+
+    <button class="btn-cookies-fermer" onclick="fermerCookies()" aria-label="Fermer le bandeau cookies">
+      <img src="img/ot_close.svg" alt="" />
+    </button>
+
+  </div>
+
+  <!-- =====================================================
+       JAVASCRIPT — Aucun framework ni bibliothèque
+  ===================================================== -->
+  <script>
+
+    /* ── 1. Header sticky au défilement ── */
+    window.addEventListener('scroll', function () {
+      var header = document.getElementById('header');
+      if (window.scrollY > 60) {
+        header.classList.add('sticky');
+      } else {
+        header.classList.remove('sticky');
+      }
+    });
+
+    /* ── 2. Scroll reveal (IntersectionObserver) ── */
+    var observateur = new IntersectionObserver(function (entrees) {
+      entrees.forEach(function (entree) {
+        if (entree.isIntersecting) {
+          entree.target.classList.add('visible');
+          observateur.unobserve(entree.target);
+        }
+      });
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll('.rev').forEach(function (el) {
+      observateur.observe(el);
+    });
+
+    /* ── 3. FAQ — accordéon ── */
+    function basculerFaq(bouton) {
+      var item   = bouton.parentElement;
+      var ouvert = item.classList.contains('ouvert');
+
+      /* Fermer tous les items ouverts */
+      document.querySelectorAll('.faq-item.ouvert').forEach(function (i) {
+        i.classList.remove('ouvert');
+        i.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+      });
+
+      /* Ouvrir l'item cliqué s'il était fermé */
+      if (!ouvert) {
+        item.classList.add('ouvert');
+        bouton.setAttribute('aria-expanded', 'true');
+      }
+    }
+
+    /* ── 4. Formulaire d'inscription ── */
+    function inscrire(evenement) {
+      evenement.preventDefault();
+      var email = document.getElementById('hero-email').value;
+      if (email) {
+        alert('Merci ! Vous allez être redirigé(e) vers Disney+ pour finaliser votre abonnement.');
+      }
+    }
+
+    /* ── 5. Bandeau cookies ── */
+    function fermerCookies() {
+      document.getElementById('cookies').classList.add('masqué');
+      sessionStorage.setItem('cookies-acceptes', '1');
+    }
+
+    /* Masquer si déjà géré */
+    (function () {
+      if (sessionStorage.getItem('cookies-acceptes')) {
+        var bandeau = document.getElementById('cookies');
+        if (bandeau) { bandeau.classList.add('masqué'); }
+      }
+    }());
+
+  </script>
+
+</body>
+</html>
